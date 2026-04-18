@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Dental & Laser</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <header class="header">
+    <div class="container">
+
+        <div class="logo">
+            Pure <span>Dental & Laser</span>
+        </div>
+
+         <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="index-en.html">Home</a></li>
+                <li><a href="about-en.html">About Us</a></li>
+
+                <!-- Dental Services -->
+                <li class="dropdown">
+                    <a href="#">Dental Services</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Teeth Cleaning',
+                            'Removing plaque and polishing the teeth for a healthy smile.',
+                            'images/cleaning.jpg'
+                        )">Teeth Cleaning</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Teeth Whitening',
+                            'Professional whitening session for a brighter smile.',
+                            'images/whitening.jpg'
+                        )">Teeth Whitening</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Braces',
+                            'Correcting teeth alignment and improving the smile.',
+                            'images/braces.jpg'
+                        )">Braces</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Dental Fillings',
+                            'Treating cavities using aesthetic tooth-colored fillings.',
+                            'images/filling.jpg'
+                        )">Dental Fillings</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Hollywood Smile',
+                            'Cosmetic veneers for a perfect smile.',
+                            'images/holywood.jpg'
+                        )">Hollywood Smile</a></li>
+
+                    </ul>
+                </li>
+
+                <!-- Laser Services -->
+                <li class="dropdown">
+                    <a href="#">Laser Services</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Laser Hair Removal',
+                            'Effective sessions for painless hair removal.',
+                            'images/laser.jpg'
+                        )">Laser Hair Removal</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Lip Blushing',
+                            'Laser session for lip brightening and soft color.',
+                            'images/lipblush.jpg'
+                        )">Lip Blushing</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Skin Brightening',
+                            'Lightening dark areas using advanced laser technology.',
+                            'images/brightening.jpg'
+                        )">Skin Brightening</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Skin Treatment',
+                            'Laser sessions to improve skin freshness and glow.',
+                            'images/skincare.jpg'
+                        )">Skin Treatment</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'Cosmetic Laser',
+                            'Various cosmetic treatments using laser technology.',
+                            'images/fractional.jpg'
+                        )">Cosmetic Laser</a></li>
+
+                    </ul>
+                </li>
+
+                <li><a href="doctors-en.html">Doctors</a></li>
+                <li><a href="#">Ask the Medical Assistant</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-buttons">
+            <a href="index.html" class="lang-btn"><span>🌐</span> AR</a>
+            <a href="#" class="book-btn">Book Your Appointment</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- Procedure Popup -->
+<div class="procedure-popup" id="procedurePopup">
+    <div class="procedure-content">
+
+        <span class="close-procedure" id="closeProcedure">&times;</span>
+
+        <h2 id="procedureTitle">Procedure Name</h2>
+
+        <img id="procedureImage" src="" alt="Procedure Image">
+
+        <p id="procedureDesc">A short description of the procedure goes here.</p>
+
+        <a href="#" class="procedure-book-btn">Book Now</a>
+
+    </div>
+</div>
+
+
+    <!-- =======================
+         HERO SECTION
+    ======================== -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <h1>Your Smile… Our Responsibility</h1>
+                <p>A specialized center for dentistry and laser using the latest global technologies</p>
+
+                <a href="#" class="hero-btn book-btn">Book Your Appointment</a>
+            </div>
+
+            <div class="hero-image">
+                <img src="doctors.png" alt="Doctor">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =======================
+         FOOTER
+    ======================== -->
+    <footer class="footer">
+    <div class="container footer-content">
+
+        <div class="footer-col">
+            <h3>Pure Dental & Laser</h3>
+            <p>A specialized center in dentistry and laser treatments using the latest technologies.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul class="social-links">
+                <li><a href="#"><i class="fab fa-facebook"></i> Pure dental&laser</a></li>
+                <li><a href="#"><i class="fab fa-instagram"></i> Pure_dental&laser</a></li>
+                <li><a href="#"><i class="fab fa-tiktok"></i> Pure_dental&laser261</a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i> Pure_dental&laser26</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Our Clinics</h4>
+            <p>📍 Syria – Damascus</p>
+            <p>📍 Jordan – Zarqa</p>
+            <p>📍 Egypt – Alexandria</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Pure Dental & Laser — All Rights Reserved
+    </div>
+</footer>
+
+
+
+    <!-- =======================
+         BOOKING POPUP (ADDED)
+    ======================== -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="popup-content">
+
+            <span class="close-popup" id="closePopup">&times;</span>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <div class="success-box">
+                    <span class="success-icon">✔</span>
+                    <h3>Your request has been sent</h3>
+                    <p>We will contact you soon to confirm your appointment</p>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <form class="popup-form">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Service</label>
+                    <select required>
+                        <option value="">Choose a service</option>
+                        <option>Teeth Cleaning</option>
+                        <option>Teeth Whitening</option>
+                        <option>Orthodontics</option>
+                        <option>Hollywood Smile</option>
+                        <option>Laser Hair Removal</option>
+                        <option>Lip Blushing</option>
+                        <option>Skin Lightening</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Day</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea></textarea>
+                </div>
+
+                <button type="submit" class="popup-btn">Send Request</button>
+
+            </form>
+
+            <!-- Success Sound -->
+            <audio id="successSound" src="success - Sound Effect(MP3_160K).mp3"></audio>
+
+        </div>
+    </div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

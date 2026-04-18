@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Dental & Laser</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+    <div class="container">
+
+        <div class="logo"> 
+            Pure <span>Dental & Laser</span>  
+        </div>
+
+        <!-- زر المنيو للموبايل -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+        <nav class="navbar">  
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+
+                <li class="dropdown">    
+                    <a href="#" class="dropdown-toggle">خدمات الأسنان</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تنظيف الأسنان',
+                            'إزالة الترسبات وتلميع الأسنان للحصول على ابتسامة صحية.',
+                            'images/cleaning.jpg'
+                        )">تنظيف الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تبييض الأسنان',
+                            'جلسة تبييض احترافية للحصول على أسنان أكثر إشراقاً.',
+                            'images/whitening.jpg'
+                        )">تبييض الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تقويم الأسنان',
+                            'علاج اعوجاج الأسنان وتحسين الابتسامة.',
+                            'images/braces.jpg'
+                        )">تقويم الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'حشوات الأسنان',
+                            'علاج التسوس باستخدام حشوات تجميلية مطابقة للون السن.',
+                            'images/filling.jpg'
+                        )">حشوات</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'ابتسامة هوليود',
+                            'قشور تجميلية للحصول على ابتسامة مثالية.',
+                            'images/holywood.jpg'
+                        )">ابتسامة هوليود</a></li>
+
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">خدمات الليزر</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'إزالة الشعر بالليزر',
+                            'جلسات فعالة لإزالة الشعر بدون ألم.',
+                            'images/laser.jpg'
+                        )">إزالة الشعر بالليزر</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'توريد الشفاه',
+                            'جلسة ليزر لتوريد وتفتيح الشفاه.',
+                            'images/lipblush.jpg'
+                        )">توريد الشفاه</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تفتيح المناطق',
+                            'تفتيح المناطق الداكنة باستخدام الليزر.',
+                            'images/brightening.jpg'
+                        )">تفتيح المناطق</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'علاج البشرة',
+                            'جلسات ليزر لتحسين نضارة البشرة.',
+                            'images/skincare.jpg'
+                        )">علاج البشرة</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'ليزر تجميلي',
+                            'علاجات تجميلية متنوعة باستخدام الليزر.',
+                            'images/fractional.jpg'
+                        )">ليزر تجميلي</a></li>
+
+                    </ul>
+                </li>
+
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="ask-medical-assistant.html">اسأل المساعد الطبي</a></li>
+            </ul>
+
+            <!-- أزرار تظهر أسفل القائمة على الموبايل -->
+            <div class="mobile-buttons">
+                <a href="doctors-en.html" class="lang-btn"><span>🌐</span> EN</a>
+                <a href="#" class="book-btn">احجز موعدك الآن</a>
+            </div>
+
+        </nav>
+
+        <!-- أزرار الديسكتوب -->
+        <div class="header-buttons">
+            <a href="doctors-en.html" class="lang-btn"><span>🌐</span> EN</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- نافذة عرض الإجراء -->
+<div class="procedure-popup" id="procedurePopup">
+    <div class="procedure-content">
+
+        <span class="close-procedure" id="closeProcedure">&times;</span>
+
+        <h2 id="procedureTitle">اسم الإجراء</h2>
+
+        <img id="procedureImage" src="" alt="Procedure Image">
+
+        <p id="procedureDesc">شرح بسيط عن الإجراء يوضع هنا.</p>
+
+        <a href="#" class="procedure-book-btn">احجز الآن</a>
+
+    </div>
+</div>
+
+<!-- بانر داخلي -->
+<section class="inner-banner">
+    <div class="container">
+        <h1>فريق الأطباء</h1>
+        <p>نخبة من الأطباء المتخصصين بخبرة واسعة في طب الأسنان والليزر</p>
+    </div>
+</section>
+
+<!-- قسم الأطباء -->
+<section class="team-section container">
+    <h2 class="section-title">تعرف على أطبائنا</h2>
+
+    <div class="team-grid">
+
+       
+        <h2 class="team-title">فريقنا في سوريا</h2>
+
+        <div class="team-card doctor-card">
+            <img src="dr1.png" alt="">
+            <h3>د. أحمد</h3>
+            <p class="specialty">أخصائي تجميل الأسنان</p>
+            <p class="bio">متخصص في تصميم الابتسامة والفينير</p>
+            <div class="doctor-stats">
+                <span>10+ سنوات خبرة</span>
+                <span>1500+ حالة ناجحة</span>
+            </div>
+          <a href="#" class="doctor-btn book-btn" data-doctor="ahmad_sy" data-name="د. أحمد">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="dr3.png" alt="">
+            <h3>د. راما</h3>
+            <p class="specialty">أخصائية تقويم الأسنان</p>
+            <p class="bio">خبيرة في التقويم الشفاف وتصحيح الإطباق</p>
+            <div class="doctor-stats">
+                <span>8+ سنوات خبرة</span>
+                <span>900+ حالة تقويم</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="rama_sy" data-name="د. راما">احجز الآن</a>
+        </div>
+
+        <!-- طبيبة 3 -->
+        <div class="team-card doctor-card">
+            <img src="dr2.png" alt="">
+            <h3>د. لينا</h3>
+            <p class="specialty">أخصائية الليزر والعناية بالبشرة</p>
+            <p class="bio">متخصصة في إزالة الشعر وعلاجات الليزر.</p>
+            <div class="doctor-stats">
+                <span>7+ سنوات خبرة</span>
+                <span>1200+ جلسة ليزر</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="lina_sy" data-name="د. لينا">احجز الآن</a>
+        </div>
+
+        <!-- طبيب 4 -->
+        <div class="team-card doctor-card">
+            <img src="dr4.png" alt="">
+            <h3>د. يوسف</h3>
+            <p class="specialty">أخصائي جراحة الفم والفكين</p>
+            <p class="bio">خبير في زراعة الأسنان وجراحات الوجه والفكين</p>
+            <div class="doctor-stats">
+                <span>12+ سنوات خبرة</span>
+                <span>700+ عملية جراحية</span>
+            </div>
+           <a href="#" class="doctor-btn book-btn" data-doctor="yousef_sy" data-name="د. يوسف">احجز الآن</a>
+        </div>
+
+        <h2 class="team-title">فريقنا في الأردن</h2>
+
+        <div class="team-card doctor-card">
+            <img src="jo1.png" alt="">
+            <h3>د. نادين</h3>
+            <p class="specialty">أخصائية طب الأسنان التجميلي</p>
+            <p class="bio">خبيرة في تحسين الابتسامة والعلاجات التجميلية</p>
+            <div class="doctor-stats">
+                <span>9+ سنوات خبرة</span>
+                <span>1100+ حالة</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="nadine_jo" data-name="د. نادين">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="jo2.png" alt="">
+            <h3>د. رائد</h3>
+            <p class="specialty">أخصائي التعويضات السنية</p>
+            <p class="bio">متخصص في التركيبات الثابتة والمتحركة</p>
+            <div class="doctor-stats">
+                <span>11+ سنوات خبرة</span>
+                <span>800+ تعويض</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="raed_jo" data-name="د. رائد">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="jo3.png" alt="">
+            <h3>د. جودي</h3>
+            <p class="specialty">أخصائيةالليزر و العناية بالبشرة</p>
+            <p class="bio">متخصصة في إزالة الشعر وعلاجات الليزر </p>
+            <div class="doctor-stats">
+                <span>6+ سنوات خبرة</span>
+                <span>600+ جلسات بشرة</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="judi_jo" data-name="د. جودي">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="jo4.png" alt="">
+            <h3>د. فراس</h3>
+            <p class="specialty">أخصائي تقويم الأسنان</p>
+            <p class="bio">متخصص في التقويم المعدني والشفاف</p>
+            <div class="doctor-stats">
+                <span>10+ سنوات خبرة</span>
+                <span>950+ حالة تقويم</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="feras_jo" data-name="د. فراس">احجز الآن</a>
+        </div>
+
+
+        <h2 class="team-title">فريقنا في مصر</h2>
+
+        <div class="team-card doctor-card">
+            <img src="eg1.png" alt="">
+            <h3>د. حسام</h3>
+            <p class="specialty">أخصائي جراحة الفم والفكين</p>
+            <p class="bio">خبرة كبيرة في الجراحات المعقدة وزراعة الأسنان</p>
+            <div class="doctor-stats">
+                <span>13+ سنوات خبرة</span>
+                <span>900+ عملية</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="hossam_eg" data-name="د. حسام">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="eg2.png" alt="">
+            <h3>د. مريم</h3>
+            <p class="specialty">أخصائية تجميل الأسنان</p>
+            <p class="bio">خبيرة في الفينير والابتسامة الهوليودية</p>
+            <div class="doctor-stats">
+                <span>8+ سنوات خبرة</span>
+                <span>700+ حالة</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="mariam_eg" data-name="د. مريم">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="eg3.png" alt="">
+            <h3>د. طارق</h3>
+            <p class="specialty">أخصائي زراعة الأسنان</p>
+            <p class="bio">متخصص في الزراعة الفورية والمتقدمة</p>
+            <div class="doctor-stats">
+                <span>9+ سنوات خبرة</span>
+                <span>650+ زراعة</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="tarek_eg" data-name="د. طارق">احجز الآن</a>
+        </div>
+
+        <div class="team-card doctor-card">
+            <img src="eg4.png" alt="">
+            <h3>د. ياسمين</h3>
+            <p class="specialty">أخصائيةالليزر و العناية بالبشرة</p>
+            <p class="bio">متخصصة في إزالة الشعر وعلاجات الليزر </p>
+            <div class="doctor-stats">
+                <span>7+ سنوات خبرة</span>
+                <span>1500+ جلسة ليزر</span>
+            </div>
+            <a href="#" class="doctor-btn book-btn" data-doctor="yasmin_eg" data-name="د. ياسمين">احجز الآن</a>
+        </div>
+
+       
+    </div>
+</section>
+
+
+<div class="booking-popup" id="bookingPopup">
+    <div class="popup-content">
+
+        <span class="close-popup" id="closePopup">&times;</span>
+
+       
+        <div class="loading" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+
+       
+        <div class="success-message" id="successMessage">
+            <div class="success-box">
+                <span class="success-icon">✔</span>
+                <h3>تم إرسال طلبك بنجاح</h3>
+                <p>سيتم التواصل معك قريبًا لتأكيد الموعد</p>
+            </div>
+        </div>
+
+        <form class="popup-form" id="bookingForm">
+
+            <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" name="phone" required>
+            </div>
+
+           
+            <div class="form-group">
+                <label>الطبيب</label>
+                <input type="text" id="selectedDoctorName" disabled>
+                <input type="hidden" name="doctor_id" id="selectedDoctorID">
+            </div>
+
+           
+            <div class="form-group">
+                <label>اليوم</label>
+                <select id="daySelect" name="day" required>
+                    <option value="">اختر اليوم</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الوقت</label>
+                <select id="timeSelect" name="time" required>
+                    <option value="">اختر الوقت</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>ملاحظات</label>
+                <textarea name="notes"></textarea>
+            </div>
+
+            <button type="submit" class="popup-btn">إرسال الطلب</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- الفوتر -->
+ <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-col">
+                <h3>Pure Dental & Laser</h3>
+                <p>مركز متخصص في طب الأسنان والليزر بأحدث التقنيات</p>
+            </div>
+
+           <div class="footer-col">
+    <h4>تابعنا على</h4>
+    <ul class="social-links">
+        <li><a href="#"><i class="fab fa-facebook"></i> Pure dental&laser</a></li>
+        <li><a href="#"><i class="fab fa-instagram"></i> Pure_dental&laser</a></li>
+        <li><a href="#"><i class="fab fa-tiktok"></i> Pure_dental&laser261</a></li>
+        <li><a href="#"><i class="fab fa-twitter"></i> Pure_dental&laser26</a></li>
+
+    </ul>
+</div>
+
+            <div class="footer-col">
+                <h4> عياداتنا</h4>
+                <p>📍 سوريا - دمشق</p>
+                <p>📍 الأردن - الزرقاء</p>
+                <p>📍 مصر - الاسكندرية</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Pure Dental & Laser — جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
